@@ -1,0 +1,24 @@
+{
+  "version": 2,
+  "name": "stokbar-umatis",
+  "buildCommand": "npm run build",
+  "outputDirectory": ".",
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=0, must-revalidate" }
+      ]
+    }
+  ],
+  "rewrites": [
+    { "source": "/", "destination": "/login.html" }
+  ],
+  "redirects": [
+    { "source": "/js/data.js", "destination": "/js/stokbar-data.js", "permanent": false },
+    { "source": "/js/auth.js", "destination": "/js/stokbar-auth.js", "permanent": false },
+    { "source": "/js/storage.js", "destination": "/js/stokbar-core.js", "permanent": false }
+  ]
+}
